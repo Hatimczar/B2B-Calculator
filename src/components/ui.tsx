@@ -5,7 +5,7 @@ import clsx from 'clsx';
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={clsx('rounded-2xl border border-border bg-surface p-5 sm:p-6 shadow-sm', className)}>
+    <div className={clsx('clay p-5 sm:p-6', className)}>
       {children}
     </div>
   );
@@ -15,7 +15,7 @@ export function SectionHeader({ step, title, subtitle }: { step?: string; title:
   return (
     <div className="mb-4 flex items-baseline gap-2">
       {step && (
-        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent/15 text-xs font-semibold text-accent">
+        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent">
           {step}
         </span>
       )}
@@ -46,7 +46,7 @@ export function Field({
 }
 
 const inputBase =
-  'w-full rounded-lg border border-border bg-surface-muted px-3 py-2 text-sm text-foreground outline-none transition focus:border-accent focus:ring-1 focus:ring-accent';
+  'clay-inset w-full px-3 py-2 text-sm text-foreground outline-none transition focus:ring-2 focus:ring-accent';
 
 export function TextInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={clsx(inputBase, props.className)} />;
@@ -139,16 +139,14 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
     <button
       type="button"
       onClick={() => onChange(!checked)}
-      className={clsx(
-        'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors',
-        checked ? 'bg-accent' : 'bg-border'
-      )}
+      className="clay-inset relative inline-flex h-6 w-11 shrink-0 items-center !rounded-full transition-colors"
+      style={{ background: checked ? 'var(--accent)' : 'var(--surface-muted)' }}
       aria-pressed={checked}
       aria-label={label}
     >
       <span
         className={clsx(
-          'inline-block h-4 w-4 transform rounded-full bg-surface transition-transform',
+          'clay-pill inline-block h-4 w-4 shrink-0 transform transition-transform',
           checked ? 'translate-x-6' : 'translate-x-1'
         )}
       />
@@ -179,9 +177,9 @@ export function StatCard({
     lg: 'text-3xl',
   };
   return (
-    <div className="rounded-xl border border-border bg-surface-muted px-4 py-3">
+    <div className="clay-sm px-4 py-3">
       <div className="text-[11px] font-medium uppercase tracking-wide text-muted">{label}</div>
-      <div className={clsx('mt-1 font-semibold tabular-nums', toneClasses[tone], sizeClasses[size])}>{value}</div>
+      <div className={clsx('mt-1 font-display font-bold tabular-nums', toneClasses[tone], sizeClasses[size])}>{value}</div>
     </div>
   );
 }
@@ -200,7 +198,7 @@ export function Badge({ children, tone = 'neutral' }: { children: ReactNode; ton
     neutral: 'bg-border/60 text-muted',
     profit: 'bg-profit-bg text-profit',
     loss: 'bg-loss-bg text-loss',
-    accent: 'bg-accent/15 text-accent',
+    accent: 'bg-accent-soft text-accent',
   };
   return (
     <span className={clsx('inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium', toneClasses[tone])}>

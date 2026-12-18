@@ -12,13 +12,13 @@ export function RulesDrawer({ open, onClose }: { open: boolean; onClose: () => v
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/50" onClick={onClose}>
       <div
-        className="h-full w-full max-w-md overflow-y-auto bg-surface p-6 shadow-2xl"
+        className="h-full w-full max-w-md overflow-y-auto bg-surface p-6 shadow-[-16px_0_36px_-18px_rgba(0,0,0,0.35)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-6 flex items-center justify-between">
           <h2 className="text-lg font-semibold">Editable Rules</h2>
-          <button onClick={onClose} className="rounded-lg p-1.5 hover:bg-surface-muted">
-            <X size={18} />
+          <button onClick={onClose} className="clay-pill flex h-8 w-8 items-center justify-center text-foreground">
+            <X size={16} />
           </button>
         </div>
 
@@ -48,6 +48,12 @@ export function RulesDrawer({ open, onClose }: { open: boolean; onClose: () => v
               </Field>
               <Field label="Tabby/Tamara Flat Fee">
                 <NumberInput value={rules.tabbyTamaraFlatFee} onValueChange={(v) => updateRules({ tabbyTamaraFlatFee: v })} />
+              </Field>
+              <Field label="Ziina Fee %">
+                <PercentInput value={rules.ziinaPercent} onValueChange={(v) => updateRules({ ziinaPercent: v })} />
+              </Field>
+              <Field label="Ziina Flat Fee">
+                <NumberInput value={rules.ziinaFlatFee} onValueChange={(v) => updateRules({ ziinaFlatFee: v })} />
               </Field>
             </div>
           </Card>
@@ -84,7 +90,7 @@ export function RulesDrawer({ open, onClose }: { open: boolean; onClose: () => v
 
           <button
             onClick={resetRules}
-            className="rounded-lg border border-border py-2 text-sm font-medium text-muted hover:bg-surface-muted"
+            className="clay-pill py-2 text-sm font-medium text-muted transition-transform active:scale-95"
           >
             Reset all rules to default
           </button>

@@ -114,7 +114,7 @@ export function NoonPanel() {
             <StatCard label="Net Profit" value={formatAED(breakdown.netProfit)} tone={breakdown.netProfit >= 0 ? 'profit' : 'loss'} />
             <StatCard label="Net Margin" value={formatPercent(breakdown.netMarginPercent)} />
           </div>
-          <div className="mt-4 rounded-xl border border-border bg-surface-muted p-3">
+          <div className="clay-inset mt-4 p-3">
             <Row label="Shipping + Handling" value={formatAED(breakdown.shippingCost + breakdown.handlingCharge)} muted />
             <Row label="Final Profit" value={formatAED(breakdown.finalProfit)} strong />
           </div>

@@ -7,6 +7,8 @@ export interface FlorenceRules {
   stripePercent: number; // Stripe (credit card) %
   tabbyTamaraPercent: number; // BNPL %
   tabbyTamaraFlatFee: number; // BNPL flat AED fee
+  ziinaPercent: number; // Ziina %
+  ziinaFlatFee: number; // Ziina flat AED fee per transaction
 
   // Cost-from-RRP rule
   rrpVatPercent: number; // VAT % removed from RRP first
@@ -27,6 +29,8 @@ export const DEFAULT_RULES: FlorenceRules = {
   stripePercent: 0.031,
   tabbyTamaraPercent: 0.0699,
   tabbyTamaraFlatFee: 1.5,
+  ziinaPercent: 0.026,
+  ziinaFlatFee: 1,
 
   rrpVatPercent: 0.05,
   rrpDeductionPercent: 0.13,

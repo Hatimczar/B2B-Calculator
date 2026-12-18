@@ -75,6 +75,13 @@ export const useFlorenceStore = create<FlorenceStoreState>()(
         set((state) => ({ savedCalculations: state.savedCalculations.filter((c) => c.id !== id) })),
       clearCalculations: () => set({ savedCalculations: [] }),
     }),
-    { name: 'florence-price-calculator' }
+    {
+      name: 'florence-price-calculator',
+      // Backfill any rule fields added after a user's saved state (e.g. Ziina) with defaults
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Partial<FlorenceStoreState>;
+        return { ...current, ...p, rules: { ...DEFAULT_RULES, ...p.rules } };
+      },
+    }
   )
 );

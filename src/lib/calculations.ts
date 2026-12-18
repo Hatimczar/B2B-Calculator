@@ -173,6 +173,8 @@ export interface ShopifyScenarios {
   paymentLink: GatewayBreakdown; // Direct Stripe payment link
   shopifyBnpl: GatewayBreakdown; // Shopify checkout + Tabby/Tamara
   directBnpl: GatewayBreakdown; // Direct Tabby/Tamara link
+  shopifyZiina: GatewayBreakdown; // Shopify checkout + Ziina
+  directZiina: GatewayBreakdown; // Direct Ziina payment link
 }
 
 export function calcShopifyScenarios(
@@ -180,7 +182,16 @@ export function calcShopifyScenarios(
   sellingPriceInclVat: number,
   rules: FlorenceRules
 ): ShopifyScenarios {
-  const { vatPercent, vatOnFees, shopifyPercent, stripePercent, tabbyTamaraPercent, tabbyTamaraFlatFee } = rules;
+  const {
+    vatPercent,
+    vatOnFees,
+    shopifyPercent,
+    stripePercent,
+    tabbyTamaraPercent,
+    tabbyTamaraFlatFee,
+    ziinaPercent,
+    ziinaFlatFee,
+  } = rules;
 
   const shopifyStripe = calcGatewayScenario(
     'Shopify + Credit Card (Stripe)',
@@ -228,7 +239,34 @@ export function calcShopifyScenarios(
     vatOnFees
   );
 
-  return { shopifyStripe, paymentLink, shopifyBnpl, directBnpl };
+  const ziinaPctLabel = `Ziina Fee (${(ziinaPercent * 100).toFixed(1)}%)`;
+
+  const shopifyZiina = calcGatewayScenario(
+    'Shopify + Ziina',
+    costExVat,
+    sellingPriceInclVat,
+    [
+      { label: 'Shopify Fee (2%)', amount: sellingPriceInclVat * shopifyPercent },
+      { label: ziinaPctLabel, amount: sellingPriceInclVat * ziinaPercent },
+      { label: 'Ziina Flat Fee', amount: ziinaFlatFee },
+    ],
+    vatPercent,
+    vatOnFees
+  );
+
+  const directZiina = calcGatewayScenario(
+    'Direct Ziina Payment Link',
+    costExVat,
+    sellingPriceInclVat,
+    [
+      { label: ziinaPctLabel, amount: sellingPriceInclVat * ziinaPercent },
+      { label: 'Ziina Flat Fee', amount: ziinaFlatFee },
+    ],
+    vatPercent,
+    vatOnFees
+  );
+
+  return { shopifyStripe, paymentLink, shopifyBnpl, directBnpl, shopifyZiina, directZiina };
 }
 
 export interface DirectSaleBreakdown {

@@ -40,7 +40,14 @@ export function ShopifyPanel() {
     [costExVat, sellingPrice, rules]
   );
 
-  const list = [scenarios.shopifyStripe, scenarios.paymentLink, scenarios.shopifyBnpl, scenarios.directBnpl];
+  const list = [
+    scenarios.shopifyZiina,
+    scenarios.directZiina,
+    scenarios.shopifyBnpl,
+    scenarios.directBnpl,
+    scenarios.shopifyStripe,
+    scenarios.paymentLink,
+  ];
   const bestProfit = Math.max(...list.map((s) => s.netProfit));
 
   return (
@@ -49,14 +56,14 @@ export function ShopifyPanel() {
         <SectionHeader
           step="①"
           title="Website — Selling Price"
-          subtitle="All 4 payment scenarios (Shopify + Stripe, Payment Link, Shopify + BNPL, Direct BNPL) calculate simultaneously"
+          subtitle="All 6 payment scenarios (Shopify + Ziina, Direct Ziina, Shopify + BNPL, Direct BNPL, Shopify + Stripe, Payment Link) calculate simultaneously"
         />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:max-w-md">
           <Field label="Selling Price (AED)" hint="What the customer pays — VAT inclusive">
             <NumberInput value={sellingPrice} onValueChange={setSellingPrice} />
           </Field>
           <Field label="Your Cost — Ex-VAT">
-            <div className="flex h-[38px] items-center rounded-lg border border-border bg-surface-muted px-3 text-sm text-muted">
+            <div className="clay-inset flex h-[38px] items-center px-3 text-sm text-muted">
               {formatAED(costExVat)}
             </div>
           </Field>
@@ -75,6 +82,7 @@ export function ShopifyPanel() {
           <span>Shopify: {formatPercent(rules.shopifyPercent)}</span>
           <span>Stripe: {formatPercent(rules.stripePercent)}</span>
           <span>Tabby/Tamara: {formatPercent(rules.tabbyTamaraPercent)} + {formatAED(rules.tabbyTamaraFlatFee)}</span>
+          <span>Ziina: {formatPercent(rules.ziinaPercent)} + {formatAED(rules.ziinaFlatFee)}</span>
           <span>VAT on fees: {rules.vatOnFees ? 'On' : 'Off'}</span>
         </div>
       </Card>

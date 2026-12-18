@@ -101,18 +101,18 @@ export function ImportDrawer({ open, onClose }: { open: boolean; onClose: () => 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
       <div
-        className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-surface p-6 shadow-2xl"
+        className="clay max-h-[85vh] w-full max-w-2xl overflow-y-auto p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-lg font-semibold">Import Products</h2>
-          <button onClick={onClose} className="rounded-lg p-1.5 hover:bg-surface-muted">
-            <X size={18} />
+          <button onClick={onClose} className="clay-pill flex h-8 w-8 items-center justify-center text-foreground">
+            <X size={16} />
           </button>
         </div>
 
         <div
-          className="flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-border bg-surface-muted p-8 text-center"
+          className="clay-inset flex cursor-pointer flex-col items-center justify-center border-2 border-dashed border-border p-8 text-center"
           onClick={() => inputRef.current?.click()}
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => {
@@ -146,7 +146,7 @@ export function ImportDrawer({ open, onClose }: { open: boolean; onClose: () => 
               {fileName} — {rows.length} row{rows.length === 1 ? '' : 's'} found. Click a row to load it into Product
               Details.
             </p>
-            <div className="max-h-64 overflow-auto rounded-xl border border-border">
+            <div className="clay-inset max-h-64 overflow-auto">
               <table className="w-full text-xs">
                 <thead className="sticky top-0 bg-surface-muted">
                   <tr>

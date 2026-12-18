@@ -13,6 +13,7 @@ import { ComparePanel } from '@/components/ComparePanel';
 import { SavedCalculationsPanel } from '@/components/SavedCalculationsPanel';
 import { RulesDrawer } from '@/components/RulesDrawer';
 import { ImportDrawer } from '@/components/ImportDrawer';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 const TABS = [
   { id: 'noon', label: 'Noon' },
@@ -35,7 +36,7 @@ export default function Home() {
     <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-6 sm:px-6 lg:px-8">
       <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">
+          <h1 className="font-display text-xl font-bold tracking-tight sm:text-2xl">
             Florence <span className="text-accent">Price Calculator</span>
           </h1>
           <p className="text-xs text-muted sm:text-sm">Florence Trading FZCO — Noon · Shopify · Trendyol · Direct Sale</p>
@@ -43,16 +44,17 @@ export default function Home() {
         <div className="flex gap-2">
           <button
             onClick={() => setImportOpen(true)}
-            className="flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-xs font-medium hover:bg-surface"
+            className="clay-pill flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-foreground transition-transform active:scale-95"
           >
             <Upload size={15} /> Import
           </button>
           <button
             onClick={() => setRulesOpen(true)}
-            className="flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-xs font-medium hover:bg-surface"
+            className="clay-pill flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-foreground transition-transform active:scale-95"
           >
             <Settings size={15} /> Rules
           </button>
+          <ThemeToggle />
         </div>
       </header>
 
@@ -60,14 +62,14 @@ export default function Home() {
         <ProductInputPanel />
       </div>
 
-      <nav className="mb-5 flex gap-1 overflow-x-auto rounded-xl border border-border bg-surface p-1">
+      <nav className="clay-inset mb-5 flex gap-1.5 overflow-x-auto p-1.5">
         {TABS.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={clsx(
-              'whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium transition-colors',
-              activeTab === tab.id ? 'bg-accent text-black' : 'text-muted hover:text-foreground'
+              'whitespace-nowrap rounded-2xl px-4 py-2 text-sm font-medium transition-colors',
+              activeTab === tab.id ? 'clay-sm text-accent' : 'text-muted hover:text-foreground'
             )}
           >
             {tab.label}

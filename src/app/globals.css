@@ -1,33 +1,100 @@
 @import "tailwindcss";
 
+/* ───────────────────────────────────────────────────────────────
+   Theme tokens — claymorphism / soft UI
+   Light: Glacier base + Starlight inset, Burgundy accent
+   Dark:  Black base, Burgundy accent
+   Applied via <html data-theme="light|dark"> (set before paint by
+   the inline script in layout.tsx). With no data-theme the system
+   preference decides.
+   ─────────────────────────────────────────────────────────────── */
+
 :root {
-  --background: #f4f5f7;
-  --surface: #ffffff;
-  --surface-muted: #f9fafb;
-  --border-color: #e5e7eb;
-  --foreground: #14151a;
-  --muted: #6b7280;
-  --accent: #b8860b;
-  --accent-strong: #92660a;
-  --profit: #0f9d58;
-  --profit-bg: #e6f6ec;
-  --loss: #d93025;
-  --loss-bg: #fdecea;
+  --background: #e3eef3;
+  --surface: #e3eef3;
+  --surface-muted: #ede3d2;
+  --border-color: #3c5a6424;
+  --foreground: #182228;
+  --muted: #18222894;
+  --accent: #7a2e41;
+  --accent-hover: #63212f;
+  --accent-soft: #7a2e4124;
+  --on-accent: #f7ede8;
+  --profit: #1f8f5f;
+  --profit-bg: #1f8f5f24;
+  --loss: #c94a3f;
+  --loss-bg: #c94a3f24;
+
+  /* clay light/dark = the two cast shadows, bevel = inner highlights */
+  --clay-light: #ffffffeb;
+  --clay-dark: #607c8a57;
+  --clay-bevel-hi: #ffffffa6;
+  --clay-bevel-lo: #465f691f;
 }
 
-.dark {
-  --background: #0b0c0f;
-  --surface: #15161b;
-  --surface-muted: #1b1c22;
-  --border-color: #2a2b32;
-  --foreground: #f2f2f4;
-  --muted: #9a9ba3;
-  --accent: #d4af37;
-  --accent-strong: #e6c14f;
-  --profit: #34d399;
-  --profit-bg: rgba(52, 211, 153, 0.12);
-  --loss: #f87171;
-  --loss-bg: rgba(248, 113, 113, 0.12);
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: #1b1b1f;
+    --surface: #1b1b1f;
+    --surface-muted: #242428;
+    --border-color: #ffffff14;
+    --foreground: #f2ece4;
+    --muted: #f2ece494;
+    --accent: #a84c63;
+    --accent-hover: #bd6178;
+    --accent-soft: #a84c632e;
+    --on-accent: #f7ede8;
+    --profit: #3fd190;
+    --profit-bg: #3fd19029;
+    --loss: #ef6f63;
+    --loss-bg: #ef6f6329;
+    --clay-light: #ffffff0d;
+    --clay-dark: #0000008c;
+    --clay-bevel-hi: #ffffff1a;
+    --clay-bevel-lo: #0006;
+  }
+}
+
+:root[data-theme="dark"] {
+  --background: #1b1b1f;
+  --surface: #1b1b1f;
+  --surface-muted: #242428;
+  --border-color: #ffffff14;
+  --foreground: #f2ece4;
+  --muted: #f2ece494;
+  --accent: #a84c63;
+  --accent-hover: #bd6178;
+  --accent-soft: #a84c632e;
+  --on-accent: #f7ede8;
+  --profit: #3fd190;
+  --profit-bg: #3fd19029;
+  --loss: #ef6f63;
+  --loss-bg: #ef6f6329;
+  --clay-light: #ffffff0d;
+  --clay-dark: #0000008c;
+  --clay-bevel-hi: #ffffff1a;
+  --clay-bevel-lo: #0006;
+}
+
+:root[data-theme="light"] {
+  --background: #e3eef3;
+  --surface: #e3eef3;
+  --surface-muted: #ede3d2;
+  --border-color: #3c5a6424;
+  --foreground: #182228;
+  --muted: #18222894;
+  --accent: #7a2e41;
+  --accent-hover: #63212f;
+  --accent-soft: #7a2e4124;
+  --on-accent: #f7ede8;
+  --profit: #1f8f5f;
+  --profit-bg: #1f8f5f24;
+  --loss: #c94a3f;
+  --loss-bg: #c94a3f24;
+  --clay-light: #ffffffeb;
+  --clay-dark: #607c8a57;
+  --clay-bevel-hi: #ffffffa6;
+  --clay-bevel-lo: #465f691f;
 }
 
 @theme inline {
@@ -38,26 +105,109 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --color-accent-strong: var(--accent-strong);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
   --color-profit: var(--profit);
   --color-profit-bg: var(--profit-bg);
   --color-loss: var(--loss);
   --color-loss-bg: var(--loss-bg);
-  --font-sans: var(--font-inter);
+  --default-font-family: var(--font-plex-sans);
+  --font-display: var(--font-bricolage);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-plex-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.15s, color 0.15s;
 }
 
 ::selection {
   background: var(--accent);
-  color: #14151a;
+  color: var(--on-accent);
 }
 
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--border-color) transparent;
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Clay surfaces — every one is "popped out": a soft cast shadow
+   bottom-right, a light shadow top-left, and an inner bevel.
+   ─────────────────────────────────────────────────────────────── */
+
+.clay {
+  background: var(--surface);
+  box-shadow:
+    12px 12px 26px var(--clay-dark),
+    -12px -12px 26px var(--clay-light),
+    inset 2px 2px 3px var(--clay-bevel-hi),
+    inset -2px -2px 3px var(--clay-bevel-lo);
+  border-radius: 32px;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.clay-sm {
+  background: var(--surface);
+  box-shadow:
+    7px 7px 15px var(--clay-dark),
+    -7px -7px 15px var(--clay-light),
+    inset 1.5px 1.5px 2px var(--clay-bevel-hi),
+    inset -1.5px -1.5px 2px var(--clay-bevel-lo);
+  border-radius: 22px;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.clay-pill {
+  background: var(--surface);
+  box-shadow:
+    6px 6px 14px var(--clay-dark),
+    -6px -6px 14px var(--clay-light),
+    inset 1.5px 1.5px 2px var(--clay-bevel-hi),
+    inset -1.5px -1.5px 2px var(--clay-bevel-lo);
+  border-radius: 999px;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Inputs / wells: same raised shadow as the rest, on the muted (Starlight) surface */
+.clay-inset {
+  background: var(--surface-muted);
+  box-shadow:
+    7px 7px 15px var(--clay-dark),
+    -7px -7px 15px var(--clay-light),
+    inset 1.5px 1.5px 2px var(--clay-bevel-hi),
+    inset -1.5px -1.5px 2px var(--clay-bevel-lo);
+  border-radius: 22px;
+}
+
+button.clay-pill,
+button.clay-sm {
+  cursor: pointer;
+}
+
+button.clay-pill:hover,
+button.clay-sm:hover {
+  transform: translateY(-2px);
+}
+
+button.clay-pill:active,
+button.clay-sm:active {
+  transform: translateY(0) scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clay,
+  .clay-sm,
+  .clay-pill {
+    transition: none;
+  }
+  button.clay-pill:hover,
+  button.clay-sm:hover,
+  button.clay-pill:active,
+  button.clay-sm:active {
+    transform: none;
+  }
 }
