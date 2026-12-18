@@ -63,7 +63,7 @@ export function ShopifyPanel() {
             <NumberInput value={sellingPrice} onValueChange={setSellingPrice} />
           </Field>
           <Field label="Your Cost — Ex-VAT">
-            <div className="clay-inset flex h-[38px] items-center px-3 text-sm text-muted">
+            <div className="glass-inset flex h-[38px] items-center px-3 text-sm text-muted">
               {formatAED(costExVat)}
             </div>
           </Field>

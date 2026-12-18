@@ -1,100 +1,142 @@
 @import "tailwindcss";
 
 /* ───────────────────────────────────────────────────────────────
-   Theme tokens — claymorphism / soft UI
-   Light: Glacier base + Starlight inset, Burgundy accent
-   Dark:  Black base, Burgundy accent
+   Theme tokens — Apple-style tinted glass
+   Palette follows apple.com/ae: #f5f5f7 / #1d1d1f / Apple blue
+   (#0071e3 light, #2997ff dark), black dark mode.
    Applied via <html data-theme="light|dark"> (set before paint by
    the inline script in layout.tsx). With no data-theme the system
    preference decides.
    ─────────────────────────────────────────────────────────────── */
 
 :root {
-  --background: #e3eef3;
-  --surface: #e3eef3;
-  --surface-muted: #ede3d2;
-  --border-color: #3c5a6424;
-  --foreground: #182228;
-  --muted: #18222894;
-  --accent: #7a2e41;
-  --accent-hover: #63212f;
-  --accent-soft: #7a2e4124;
-  --on-accent: #f7ede8;
-  --profit: #1f8f5f;
-  --profit-bg: #1f8f5f24;
-  --loss: #c94a3f;
-  --loss-bg: #c94a3f24;
+  --background: #f5f5f7;
+  --surface: #ffffff;
+  --surface-muted: #f5f5f7;
+  --border-color: rgba(0, 0, 0, 0.1);
+  --foreground: #1d1d1f;
+  --muted: #6e6e73;
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --accent-soft: rgba(0, 113, 227, 0.12);
+  --on-accent: #ffffff;
+  --profit: #248a3d;
+  --profit-bg: rgba(36, 138, 61, 0.12);
+  --loss: #d70015;
+  --loss-bg: rgba(215, 0, 21, 0.1);
+  --switch-on: #34c759;
+  --switch-off: rgba(120, 120, 128, 0.32);
 
-  /* clay light/dark = the two cast shadows, bevel = inner highlights */
-  --clay-light: #ffffffeb;
-  --clay-dark: #607c8a57;
-  --clay-bevel-hi: #ffffffa6;
-  --clay-bevel-lo: #465f691f;
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-strong: rgba(250, 250, 252, 0.82);
+  --glass-tint: rgba(0, 113, 227, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-hi: rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --field: rgba(118, 118, 128, 0.12);
+  --field-border: rgba(0, 0, 0, 0.04);
+  --seg-active: #ffffff;
+  --blob-a: rgba(0, 113, 227, 0.2);
+  --blob-b: rgba(175, 82, 222, 0.16);
+  --blob-c: rgba(255, 159, 10, 0.14);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --background: #1b1b1f;
-    --surface: #1b1b1f;
-    --surface-muted: #242428;
-    --border-color: #ffffff14;
-    --foreground: #f2ece4;
-    --muted: #f2ece494;
-    --accent: #a84c63;
-    --accent-hover: #bd6178;
-    --accent-soft: #a84c632e;
-    --on-accent: #f7ede8;
-    --profit: #3fd190;
-    --profit-bg: #3fd19029;
-    --loss: #ef6f63;
-    --loss-bg: #ef6f6329;
-    --clay-light: #ffffff0d;
-    --clay-dark: #0000008c;
-    --clay-bevel-hi: #ffffff1a;
-    --clay-bevel-lo: #0006;
+    --background: #000000;
+    --surface: #1c1c1e;
+    --surface-muted: #2c2c2e;
+    --border-color: rgba(255, 255, 255, 0.14);
+    --foreground: #f5f5f7;
+    --muted: #98989d;
+    --accent: #2997ff;
+    --accent-hover: #409cff;
+    --accent-soft: rgba(41, 151, 255, 0.18);
+    --on-accent: #ffffff;
+    --profit: #30d158;
+    --profit-bg: rgba(48, 209, 88, 0.16);
+    --loss: #ff453a;
+    --loss-bg: rgba(255, 69, 58, 0.16);
+    --switch-on: #30d158;
+    --switch-off: rgba(120, 120, 128, 0.4);
+
+    --glass: rgba(44, 44, 46, 0.55);
+    --glass-strong: rgba(28, 28, 30, 0.8);
+    --glass-tint: rgba(41, 151, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-hi: rgba(255, 255, 255, 0.14);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
+    --field: rgba(118, 118, 128, 0.24);
+    --field-border: rgba(255, 255, 255, 0.06);
+    --seg-active: #636366;
+    --blob-a: rgba(41, 151, 255, 0.3);
+    --blob-b: rgba(191, 90, 242, 0.24);
+    --blob-c: rgba(255, 159, 10, 0.12);
   }
 }
 
 :root[data-theme="dark"] {
-  --background: #1b1b1f;
-  --surface: #1b1b1f;
-  --surface-muted: #242428;
-  --border-color: #ffffff14;
-  --foreground: #f2ece4;
-  --muted: #f2ece494;
-  --accent: #a84c63;
-  --accent-hover: #bd6178;
-  --accent-soft: #a84c632e;
-  --on-accent: #f7ede8;
-  --profit: #3fd190;
-  --profit-bg: #3fd19029;
-  --loss: #ef6f63;
-  --loss-bg: #ef6f6329;
-  --clay-light: #ffffff0d;
-  --clay-dark: #0000008c;
-  --clay-bevel-hi: #ffffff1a;
-  --clay-bevel-lo: #0006;
+  --background: #000000;
+  --surface: #1c1c1e;
+  --surface-muted: #2c2c2e;
+  --border-color: rgba(255, 255, 255, 0.14);
+  --foreground: #f5f5f7;
+  --muted: #98989d;
+  --accent: #2997ff;
+  --accent-hover: #409cff;
+  --accent-soft: rgba(41, 151, 255, 0.18);
+  --on-accent: #ffffff;
+  --profit: #30d158;
+  --profit-bg: rgba(48, 209, 88, 0.16);
+  --loss: #ff453a;
+  --loss-bg: rgba(255, 69, 58, 0.16);
+  --switch-on: #30d158;
+  --switch-off: rgba(120, 120, 128, 0.4);
+
+  --glass: rgba(44, 44, 46, 0.55);
+  --glass-strong: rgba(28, 28, 30, 0.8);
+  --glass-tint: rgba(41, 151, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-hi: rgba(255, 255, 255, 0.14);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
+  --field: rgba(118, 118, 128, 0.24);
+  --field-border: rgba(255, 255, 255, 0.06);
+  --seg-active: #636366;
+  --blob-a: rgba(41, 151, 255, 0.3);
+  --blob-b: rgba(191, 90, 242, 0.24);
+  --blob-c: rgba(255, 159, 10, 0.12);
 }
 
 :root[data-theme="light"] {
-  --background: #e3eef3;
-  --surface: #e3eef3;
-  --surface-muted: #ede3d2;
-  --border-color: #3c5a6424;
-  --foreground: #182228;
-  --muted: #18222894;
-  --accent: #7a2e41;
-  --accent-hover: #63212f;
-  --accent-soft: #7a2e4124;
-  --on-accent: #f7ede8;
-  --profit: #1f8f5f;
-  --profit-bg: #1f8f5f24;
-  --loss: #c94a3f;
-  --loss-bg: #c94a3f24;
-  --clay-light: #ffffffeb;
-  --clay-dark: #607c8a57;
-  --clay-bevel-hi: #ffffffa6;
-  --clay-bevel-lo: #465f691f;
+  --background: #f5f5f7;
+  --surface: #ffffff;
+  --surface-muted: #f5f5f7;
+  --border-color: rgba(0, 0, 0, 0.1);
+  --foreground: #1d1d1f;
+  --muted: #6e6e73;
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --accent-soft: rgba(0, 113, 227, 0.12);
+  --on-accent: #ffffff;
+  --profit: #248a3d;
+  --profit-bg: rgba(36, 138, 61, 0.12);
+  --loss: #d70015;
+  --loss-bg: rgba(215, 0, 21, 0.1);
+  --switch-on: #34c759;
+  --switch-off: rgba(120, 120, 128, 0.32);
+
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-strong: rgba(250, 250, 252, 0.82);
+  --glass-tint: rgba(0, 113, 227, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-hi: rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --field: rgba(118, 118, 128, 0.12);
+  --field-border: rgba(0, 0, 0, 0.04);
+  --seg-active: #ffffff;
+  --blob-a: rgba(0, 113, 227, 0.2);
+  --blob-b: rgba(175, 82, 222, 0.16);
+  --blob-c: rgba(255, 159, 10, 0.14);
 }
 
 @theme inline {
@@ -112,16 +154,39 @@
   --color-profit-bg: var(--profit-bg);
   --color-loss: var(--loss);
   --color-loss-bg: var(--loss-bg);
-  --default-font-family: var(--font-plex-sans);
-  --font-display: var(--font-bricolage);
+  --default-font-family: var(--font-stack);
+  --font-display: var(--font-stack);
+}
+
+:root {
+  --font-stack: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  background: var(--background);
 }
 
 body {
-  background: var(--background);
+  position: relative;
+  background: transparent;
   color: var(--foreground);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-plex-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-stack);
+  letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.15s, color 0.15s;
+}
+
+/* Soft colour behind the glass so the blur and tint have something to pick up */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 12% 0%, var(--blob-a), transparent 70%),
+    radial-gradient(50% 40% at 92% 8%, var(--blob-b), transparent 70%),
+    radial-gradient(55% 45% at 70% 100%, var(--blob-c), transparent 70%),
+    var(--background);
 }
 
 ::selection {
@@ -135,79 +200,85 @@ body {
 }
 
 /* ───────────────────────────────────────────────────────────────
-   Clay surfaces — every one is "popped out": a soft cast shadow
-   bottom-right, a light shadow top-left, and an inner bevel.
+   Glass surfaces
+   .glass        cards            .glass-pill   buttons
+   .glass-inset  inputs / wells   .glass-panel  drawers + dialogs
+   .seg-active   selected segment of the tab control
    ─────────────────────────────────────────────────────────────── */
 
-.clay {
-  background: var(--surface);
-  box-shadow:
-    12px 12px 26px var(--clay-dark),
-    -12px -12px 26px var(--clay-light),
-    inset 2px 2px 3px var(--clay-bevel-hi),
-    inset -2px -2px 3px var(--clay-bevel-lo);
-  border-radius: 32px;
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+.glass {
+  background: linear-gradient(135deg, var(--glass-tint), transparent 65%), var(--glass);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-hi);
+  border-radius: 24px;
 }
 
-.clay-sm {
-  background: var(--surface);
-  box-shadow:
-    7px 7px 15px var(--clay-dark),
-    -7px -7px 15px var(--clay-light),
-    inset 1.5px 1.5px 2px var(--clay-bevel-hi),
-    inset -1.5px -1.5px 2px var(--clay-bevel-lo);
-  border-radius: 22px;
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+.glass-panel {
+  background: linear-gradient(135deg, var(--glass-tint), transparent 65%), var(--glass-strong);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-hi);
+  border-radius: 24px 0 0 24px;
 }
 
-.clay-pill {
-  background: var(--surface);
-  box-shadow:
-    6px 6px 14px var(--clay-dark),
-    -6px -6px 14px var(--clay-light),
-    inset 1.5px 1.5px 2px var(--clay-bevel-hi),
-    inset -1.5px -1.5px 2px var(--clay-bevel-lo);
+.glass-pill {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08), inset 0 1px 0 var(--glass-hi);
   border-radius: 999px;
-  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-/* Inputs / wells: same raised shadow as the rest, on the muted (Starlight) surface */
-.clay-inset {
-  background: var(--surface-muted);
-  box-shadow:
-    7px 7px 15px var(--clay-dark),
-    -7px -7px 15px var(--clay-light),
-    inset 1.5px 1.5px 2px var(--clay-bevel-hi),
-    inset -1.5px -1.5px 2px var(--clay-bevel-lo);
-  border-radius: 22px;
+.glass-inset {
+  background: var(--field);
+  border: 1px solid var(--field-border);
+  border-radius: 12px;
 }
 
-button.clay-pill,
-button.clay-sm {
+.seg-active {
+  background: var(--seg-active);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+}
+
+button.glass-pill {
   cursor: pointer;
 }
 
-button.clay-pill:hover,
-button.clay-sm:hover {
-  transform: translateY(-2px);
+button.glass-pill:hover {
+  background: var(--glass-strong);
 }
 
-button.clay-pill:active,
-button.clay-sm:active {
-  transform: translateY(0) scale(0.94);
+button.glass-pill:active {
+  transform: scale(0.96);
+}
+
+/* ───────────────────────────────────────────────────────────────
+   Theme switch — "dark mode wipe"
+   The new theme is revealed through an expanding circle that starts
+   at the toggle button (View Transitions API; see ThemeToggle.tsx).
+   ─────────────────────────────────────────────────────────────── */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .clay,
-  .clay-sm,
-  .clay-pill {
-    transition: none;
-  }
-  button.clay-pill:hover,
-  button.clay-sm:hover,
-  button.clay-pill:active,
-  button.clay-sm:active {
+  button.glass-pill:active {
     transform: none;
   }
 }

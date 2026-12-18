@@ -156,7 +156,7 @@ export function ProductInputPanel() {
           {showRrpTool ? 'Hide' : 'Use'} Cost-from-RRP tool ②
         </button>
         {showRrpTool && (
-          <div className="clay-inset mt-3 border-2 border-dashed border-border p-4">
+          <div className="glass-inset mt-3 border-2 border-dashed border-border p-4">
             <p className="mb-3 text-xs text-muted">
               RRP ÷ (1 + {(rules.rrpVatPercent * 100).toFixed(0)}%) × (1 − {(rules.rrpDeductionPercent * 100).toFixed(0)}%) × (1 + {(rules.rrpMarginPercent * 100).toFixed(0)}%) = Cost (ex-VAT). Edit these rates in Rules.
             </p>
@@ -167,7 +167,7 @@ export function ProductInputPanel() {
               <button
                 onClick={() => updateProduct({ costRaw: rrpDerivedCost, costType: 'exVat' })}
                 disabled={product.rrp <= 0}
-                className="ml-auto rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-on-accent shadow-[6px_6px_14px_var(--clay-dark),-6px_-6px_14px_var(--clay-light)] transition-transform duration-200 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:bg-accent-hover active:translate-y-0 active:scale-95 disabled:opacity-40 disabled:shadow-none disabled:hover:translate-y-0"
+                className="ml-auto rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-on-accent transition duration-200 hover:bg-accent-hover active:scale-[0.97] disabled:opacity-40 disabled:hover:bg-accent disabled:active:scale-100"
               >
                 Use as Cost
               </button>

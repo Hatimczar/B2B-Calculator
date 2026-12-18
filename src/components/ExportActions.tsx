@@ -50,21 +50,21 @@ export function ExportActions({
     <div className="flex flex-wrap gap-2">
       <button
         onClick={handleCopy}
-        className="clay-pill flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-foreground transition-transform active:scale-95"
+        className="glass-pill flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-foreground transition-transform active:scale-95"
       >
         {copied ? <Check size={14} className="text-profit" /> : <Copy size={14} />}
         {copied ? 'Copied' : 'Copy WhatsApp Text'}
       </button>
       <button
         onClick={handleExport}
-        className="clay-pill flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-foreground transition-transform active:scale-95"
+        className="glass-pill flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-foreground transition-transform active:scale-95"
       >
         <Download size={14} />
         Export CSV
       </button>
       <button
         onClick={handleSave}
-        className="flex items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-on-accent shadow-[6px_6px_14px_var(--clay-dark),-6px_-6px_14px_var(--clay-light)] transition-transform duration-200 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-0.5 hover:bg-accent-hover active:translate-y-0 active:scale-95"
+        className="flex items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-on-accent transition duration-200 hover:bg-accent-hover active:scale-[0.97]"
       >
         {saved ? <Check size={14} /> : <Save size={14} />}
         {saved ? 'Saved' : 'Save Calculation'}

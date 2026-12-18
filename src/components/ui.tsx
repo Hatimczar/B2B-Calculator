@@ -5,7 +5,7 @@ import clsx from 'clsx';
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={clsx('clay p-5 sm:p-6', className)}>
+    <div className={clsx('glass p-5 sm:p-6', className)}>
       {children}
     </div>
   );
@@ -46,7 +46,7 @@ export function Field({
 }
 
 const inputBase =
-  'clay-inset w-full px-3 py-2 text-sm text-foreground outline-none transition focus:ring-2 focus:ring-accent';
+  'glass-inset w-full px-3 py-2 text-sm text-foreground outline-none transition focus:ring-2 focus:ring-accent';
 
 export function TextInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={clsx(inputBase, props.className)} />;
@@ -139,15 +139,15 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
     <button
       type="button"
       onClick={() => onChange(!checked)}
-      className="clay-inset relative inline-flex h-6 w-11 shrink-0 items-center !rounded-full transition-colors"
-      style={{ background: checked ? 'var(--accent)' : 'var(--surface-muted)' }}
+      className="relative inline-flex h-[26px] w-[46px] shrink-0 items-center rounded-full transition-colors duration-200"
+      style={{ background: checked ? 'var(--switch-on)' : 'var(--switch-off)' }}
       aria-pressed={checked}
       aria-label={label}
     >
       <span
         className={clsx(
-          'clay-pill inline-block h-4 w-4 shrink-0 transform transition-transform',
-          checked ? 'translate-x-6' : 'translate-x-1'
+          'inline-block h-[22px] w-[22px] shrink-0 transform rounded-full bg-white shadow-[0_2px_5px_rgba(0,0,0,0.3)] transition-transform duration-200',
+          checked ? 'translate-x-[22px]' : 'translate-x-[2px]'
         )}
       />
     </button>
@@ -177,7 +177,7 @@ export function StatCard({
     lg: 'text-3xl',
   };
   return (
-    <div className="clay-sm px-4 py-3">
+    <div className="glass-inset px-4 py-3">
       <div className="text-[11px] font-medium uppercase tracking-wide text-muted">{label}</div>
       <div className={clsx('mt-1 font-display font-bold tabular-nums', toneClasses[tone], sizeClasses[size])}>{value}</div>
     </div>
