@@ -150,7 +150,7 @@ export function NoonPanel() {
           <Row label="Min. Price for 5% Margin" value={formatAED(breakdown.minPriceForMargin(0.05))} />
           <Row label="Min. Price for 10% Margin" value={formatAED(breakdown.minPriceForMargin(0.1))} />
           <Row label="Min. Price for 15% Margin" value={formatAED(breakdown.minPriceForMargin(0.15))} />
-          <p className="mt-2 text-[11px] text-muted">Target margin = markup over cost, grossed up for VAT + Noon fee.</p>
+          <p className="mt-2 text-xs text-muted">Target margin = markup over cost, grossed up for VAT + Noon fee.</p>
         </Card>
       </div>
     </div>

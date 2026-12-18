@@ -101,7 +101,7 @@ export function ImportDrawer({ open, onClose }: { open: boolean; onClose: () => 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4 backdrop-blur-sm" onClick={onClose}>
       <div
-        className="glass-panel !rounded-[24px] max-h-[85vh] w-full max-w-2xl overflow-y-auto p-6"
+        className="glass-panel !rounded-[24px] max-h-[85dvh] overscroll-contain w-full max-w-2xl overflow-y-auto p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between">

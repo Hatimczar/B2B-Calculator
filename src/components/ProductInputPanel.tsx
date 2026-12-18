@@ -77,18 +77,18 @@ export function ProductInputPanel() {
             value={product.sku}
             onChange={(e) => updateProduct({ sku: e.target.value })}
           />
-          {lookupState === 'loading' && <span className="mt-1 block text-[11px] text-muted/80">Looking up cost…</span>}
+          {lookupState === 'loading' && <span className="mt-1 block text-xs text-muted/80">Looking up cost…</span>}
           {lookupState === 'found' && lookupResult && (
-            <span className="mt-1 block text-[11px] text-profit">
+            <span className="mt-1 block text-xs text-profit">
               Cost auto-filled from {SOURCE_LABEL[lookupResult.source ?? ''] ?? 'Florence Stock Sheet'}
               {lookupResult.currency === 'USD' ? ' — this is a USD cost, convert to AED before relying on it' : ''}
             </span>
           )}
           {lookupState === 'not-found' && (
-            <span className="mt-1 block text-[11px] text-muted/80">Not found in the Stock Sheet — enter cost manually</span>
+            <span className="mt-1 block text-xs text-muted/80">Not found in the Stock Sheet — enter cost manually</span>
           )}
           {lookupState === 'error' && (
-            <span className="mt-1 block text-[11px] text-muted/80">Couldn&apos;t reach the Stock Sheet — enter cost manually</span>
+            <span className="mt-1 block text-xs text-muted/80">Couldn&apos;t reach the Stock Sheet — enter cost manually</span>
           )}
         </Field>
         <Field label="Brand">
@@ -142,16 +142,16 @@ export function ProductInputPanel() {
         </Field>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-3">
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
         <Row label="Cost — Ex-VAT" value={formatAED(costExVat)} />
-        <span className="text-muted">·</span>
+        <span className="hidden text-muted sm:inline">·</span>
         <Row label="Cost — Incl. VAT" value={formatAED(costInclVat)} />
       </div>
 
       <div className="mt-4 border-t border-border pt-4">
         <button
           onClick={() => setShowRrpTool((s) => !s)}
-          className="text-xs font-medium text-accent hover:underline"
+          className="-my-2 inline-flex min-h-11 items-center text-xs font-medium text-accent hover:underline"
         >
           {showRrpTool ? 'Hide' : 'Use'} Cost-from-RRP tool ②
         </button>

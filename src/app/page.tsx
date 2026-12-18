@@ -33,7 +33,7 @@ export default function Home() {
   const [importOpen, setImportOpen] = useState(false);
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-6 sm:px-6 lg:px-8">
+    <div className="app-shell mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-6 sm:px-6 lg:px-8">
       <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-xl font-bold tracking-tight sm:text-2xl">
@@ -62,13 +62,13 @@ export default function Home() {
         <ProductInputPanel />
       </div>
 
-      <nav className="glass-inset mb-5 flex gap-1 overflow-x-auto !rounded-[14px] p-1">
+      <nav className="glass-inset tab-scroll mb-5 flex gap-1 overflow-x-auto !rounded-[14px] p-1">
         {TABS.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={clsx(
-              'whitespace-nowrap rounded-[10px] px-4 py-1.5 text-sm font-medium transition-colors',
+              'shrink-0 whitespace-nowrap rounded-[10px] px-4 py-1.5 text-sm font-medium transition-colors',
               activeTab === tab.id ? 'seg-active text-foreground' : 'text-muted hover:text-foreground'
             )}
           >
@@ -87,7 +87,7 @@ export default function Home() {
         {activeTab === 'saved' && <SavedCalculationsPanel />}
       </main>
 
-      <footer className="mt-10 pb-4 text-center text-[11px] text-muted">
+      <footer className="mt-10 pb-[max(1rem,env(safe-area-inset-bottom))] text-center text-xs text-muted">
         All figures in AED, rounded to 2 decimals · VAT-on-fees and platform rates are editable in Rules
       </footer>
 

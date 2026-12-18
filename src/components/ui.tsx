@@ -40,7 +40,7 @@ export function Field({
     <label className="block">
       <span className="mb-1.5 block text-xs font-medium text-muted">{label}</span>
       {children}
-      {hint && <span className="mt-1 block text-[11px] text-muted/80">{hint}</span>}
+      {hint && <span className="mt-1 block text-xs text-muted/80">{hint}</span>}
     </label>
   );
 }
@@ -178,7 +178,7 @@ export function StatCard({
   };
   return (
     <div className="glass-inset px-4 py-3">
-      <div className="text-[11px] font-medium uppercase tracking-wide text-muted">{label}</div>
+      <div className="text-xs font-medium uppercase tracking-wide text-muted">{label}</div>
       <div className={clsx('mt-1 font-display font-bold tabular-nums', toneClasses[tone], sizeClasses[size])}>{value}</div>
     </div>
   );
@@ -186,7 +186,7 @@ export function StatCard({
 
 export function Row({ label, value, muted, strong }: { label: string; value: string; muted?: boolean; strong?: boolean }) {
   return (
-    <div className="flex items-center justify-between py-1.5 text-sm">
+    <div className="flex items-center justify-between gap-3 py-1.5 text-sm">
       <span className={clsx(muted ? 'text-muted' : 'text-foreground/80')}>{label}</span>
       <span className={clsx('tabular-nums', strong ? 'font-semibold text-foreground' : 'text-foreground')}>{value}</span>
     </div>

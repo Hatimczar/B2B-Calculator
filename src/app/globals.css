@@ -282,3 +282,101 @@ button.glass-pill:active {
     transform: none;
   }
 }
+
+/* ───────────────────────────────────────────────────────────────
+   Mobile
+   ─────────────────────────────────────────────────────────────── */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+button,
+select,
+input,
+label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Keep content clear of the notch / home indicator in landscape */
+.app-shell {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+@media (min-width: 640px) {
+  .app-shell {
+    padding-left: max(1.5rem, env(safe-area-inset-left));
+    padding-right: max(1.5rem, env(safe-area-inset-right));
+  }
+}
+
+/* Tab bar: swipeable, snaps to tabs, no visible scrollbar, soft fade where it continues */
+.tab-scroll {
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tab-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-scroll > button {
+  scroll-snap-align: center;
+}
+
+@media (max-width: 639px) {
+  .tab-scroll {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 24px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 24px), transparent 100%);
+  }
+
+  /* Blur is expensive on phones with many cards on screen */
+  .glass {
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+  }
+
+  .glass-pill {
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
+  }
+}
+
+/* Touch devices: 16px fields (stops iOS zooming on focus) and 44px tap targets */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  input.glass-inset,
+  select.glass-inset {
+    min-height: 44px;
+  }
+
+  button:not([aria-pressed]) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Switches stay small visually; their hit area grows invisibly */
+  button[aria-pressed] {
+    position: relative;
+  }
+
+  button[aria-pressed]::after {
+    content: "";
+    position: absolute;
+    inset: -9px -4px;
+  }
+
+  /* the sun/moon toggle's loading placeholder */
+  header .glass-pill {
+    min-height: 44px;
+  }
+}
