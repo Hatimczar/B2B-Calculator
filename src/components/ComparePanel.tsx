@@ -20,7 +20,8 @@ interface ComparisonRow {
 
 export function ComparePanel() {
   const { product, rules } = useFlorenceStore();
-  const [sellingPrice, setSellingPrice] = useState(0);
+  const sellingPrice = useFlorenceStore((s) => s.sellingPrice);
+  const setSellingPrice = useFlorenceStore((s) => s.setSellingPrice);
   const [noonCategoryId, setNoonCategoryId] = useState(NOON_OPTIONS[0]?.value ?? '');
   const [trendyolCategoryId, setTrendyolCategoryId] = useState(TRENDYOL_OPTIONS[0]?.value ?? '');
 

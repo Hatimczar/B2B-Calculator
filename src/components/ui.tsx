@@ -159,11 +159,14 @@ export function StatCard({
   value,
   tone = 'neutral',
   size = 'md',
+  empty = false,
 }: {
   label: string;
   value: string;
   tone?: 'neutral' | 'profit' | 'loss' | 'accent';
   size?: 'sm' | 'md' | 'lg';
+  /** No input yet: show a calm dash instead of a red zero */
+  empty?: boolean;
 }) {
   const toneClasses: Record<string, string> = {
     neutral: 'text-foreground',
@@ -179,7 +182,7 @@ export function StatCard({
   return (
     <div className="glass-inset px-4 py-3">
       <div className="text-xs font-medium uppercase tracking-wide text-muted">{label}</div>
-      <div className={clsx('mt-1 font-display font-bold tabular-nums', toneClasses[tone], sizeClasses[size])}>{value}</div>
+      <div className={clsx('mt-1 font-display font-bold tabular-nums', empty ? 'text-muted' : toneClasses[tone], sizeClasses[size])}>{empty ? '—' : value}</div>
     </div>
   );
 }

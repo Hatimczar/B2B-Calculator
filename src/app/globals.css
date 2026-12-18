@@ -380,3 +380,38 @@ label {
     min-height: 44px;
   }
 }
+
+/* ───────────────────────────────────────────────────────────────
+   Tab motion
+   ─────────────────────────────────────────────────────────────── */
+
+.tab-indicator {
+  transition:
+    left 0.4s cubic-bezier(0.32, 0.72, 0, 1),
+    width 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Restarts every time a panel goes from hidden to visible */
+.panel-enter {
+  animation: panel-in 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-indicator {
+    transition: none;
+  }
+  .panel-enter {
+    animation: none;
+  }
+}

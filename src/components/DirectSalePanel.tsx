@@ -2,13 +2,16 @@
 
 import { useMemo, useState } from 'react';
 import { useFlorenceStore } from '@/store/useFlorenceStore';
+import { usePublishSummary } from '@/store/useSummary';
 import { calcDirectSale, formatAED, formatPercent } from '@/lib/calculations';
 import { Card, SectionHeader, Field, NumberInput, StatCard, Row, Badge } from './ui';
 import { ExportActions } from './ExportActions';
 
-export function DirectSalePanel() {
+export function DirectSalePanel({ active }: { active: boolean }) {
   const { product, rules } = useFlorenceStore();
-  const [sellingPrice, setSellingPrice] = useState(0);
+  const sellingPrice = useFlorenceStore((s) => s.sellingPrice);
+  const setSellingPrice = useFlorenceStore((s) => s.setSellingPrice);
+  const hasPrice = sellingPrice > 0;
   const [shippingCost, setShippingCost] = useState(rules.defaultShippingAmount);
   const [handlingCharge, setHandlingCharge] = useState(rules.defaultHandlingCharge);
 
@@ -23,6 +26,13 @@ export function DirectSalePanel() {
         handlingCharge
       ),
     [product.costRaw, product.costType, sellingPrice, rules.vatPercent, shippingCost, handlingCharge]
+  );
+
+  usePublishSummary(
+    active,
+    hasPrice
+      ? { label: 'Direct Sale', netProfit: breakdown.profit, margin: breakdown.profitPercent, profitable: breakdown.profitable }
+      : null
   );
 
   return (
@@ -54,11 +64,13 @@ export function DirectSalePanel() {
       <Card>
         <SectionHeader step="③" title="Profit" />
         <div className="grid grid-cols-2 gap-3">
-          <StatCard label="Profit" value={formatAED(breakdown.profit)} tone={breakdown.profitable ? 'profit' : 'loss'} />
-          <StatCard label="Profit %" value={formatPercent(breakdown.profitPercent)} />
+          <StatCard label="Profit" value={formatAED(breakdown.profit)} tone={breakdown.profitable ? 'profit' : 'loss'} empty={!hasPrice} />
+          <StatCard label="Profit %" value={formatPercent(breakdown.profitPercent)} empty={!hasPrice} />
         </div>
         <div className="mt-3 text-center">
-          <Badge tone={breakdown.profitable ? 'profit' : 'loss'}>{breakdown.profitable ? '✓ Profitable' : '✗ Loss-Making'}</Badge>
+          <Badge tone={!hasPrice ? 'neutral' : breakdown.profitable ? 'profit' : 'loss'}>
+            {!hasPrice ? 'Enter a selling price' : breakdown.profitable ? '✓ Profitable' : '✗ Loss-Making'}
+          </Badge>
         </div>
         <div className="mt-4 border-t border-border pt-4">
           <ExportActions

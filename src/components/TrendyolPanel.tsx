@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { useFlorenceStore } from '@/store/useFlorenceStore';
+import { usePublishSummary } from '@/store/useSummary';
 import { TRENDYOL_CATEGORIES, resolveTrendyolRate } from '@/data/trendyol-fees';
 import { calcMarketplace, normalizeCost, formatAED, formatPercent } from '@/lib/calculations';
 import { Card, SectionHeader, Field, NumberInput, TextInput, SelectInput, StatCard, Row, Badge, Toggle } from './ui';
@@ -12,12 +13,14 @@ const CATEGORY_OPTIONS = TRENDYOL_CATEGORIES.map((c) => ({
   label: `${c.categoryMain} — ${c.categoryGroup}`,
 }));
 
-export function TrendyolPanel() {
+export function TrendyolPanel({ active }: { active: boolean }) {
   const { product, rules } = useFlorenceStore();
   const [categoryId, setCategoryId] = useState(CATEGORY_OPTIONS[0]?.value ?? '');
   const [brand, setBrand] = useState(product.brand || '');
   const [isNewSeller, setIsNewSeller] = useState(false);
-  const [sellingPrice, setSellingPrice] = useState(0);
+  const sellingPrice = useFlorenceStore((s) => s.sellingPrice);
+  const setSellingPrice = useFlorenceStore((s) => s.setSellingPrice);
+  const hasPrice = sellingPrice > 0;
   const [feeOverride, setFeeOverride] = useState<number | null>(null);
   const [shippingCost, setShippingCost] = useState(rules.defaultShippingAmount);
   const [handlingCharge, setHandlingCharge] = useState(rules.defaultHandlingCharge);
@@ -43,6 +46,13 @@ export function TrendyolPanel() {
         handlingCharge,
       }),
     [costExVat, sellingPrice, feePercent, rules.vatPercent, rules.vatOnFees, shippingCost, handlingCharge]
+  );
+
+  usePublishSummary(
+    active,
+    hasPrice
+      ? { label: 'Trendyol', netProfit: breakdown.netProfit, margin: breakdown.netMarginPercent, profitable: breakdown.profitable }
+      : null
   );
 
   return (
@@ -116,18 +126,18 @@ export function TrendyolPanel() {
         <Card>
           <SectionHeader step="④" title="Profit Summary" />
           <div className="grid grid-cols-2 gap-3">
-            <StatCard label="Gross Profit" value={formatAED(breakdown.grossProfit)} tone={breakdown.grossProfit >= 0 ? 'profit' : 'loss'} />
-            <StatCard label="Gross Margin" value={formatPercent(breakdown.sellingPriceExVat ? breakdown.grossProfit / breakdown.sellingPriceExVat : 0)} />
-            <StatCard label="Net Profit" value={formatAED(breakdown.netProfit)} tone={breakdown.netProfit >= 0 ? 'profit' : 'loss'} />
-            <StatCard label="Net Margin" value={formatPercent(breakdown.netMarginPercent)} />
+            <StatCard label="Gross Profit" value={formatAED(breakdown.grossProfit)} tone={breakdown.grossProfit >= 0 ? 'profit' : 'loss'} empty={!hasPrice} />
+            <StatCard label="Gross Margin" value={formatPercent(breakdown.sellingPriceExVat ? breakdown.grossProfit / breakdown.sellingPriceExVat : 0)} empty={!hasPrice} />
+            <StatCard label="Net Profit" value={formatAED(breakdown.netProfit)} tone={breakdown.netProfit >= 0 ? 'profit' : 'loss'} empty={!hasPrice} />
+            <StatCard label="Net Margin" value={formatPercent(breakdown.netMarginPercent)} empty={!hasPrice} />
           </div>
           <div className="glass-inset mt-4 p-3">
             <Row label="Shipping + Handling" value={formatAED(breakdown.shippingCost + breakdown.handlingCharge)} muted />
             <Row label="Final Profit" value={formatAED(breakdown.finalProfit)} strong />
           </div>
           <div className="mt-3 text-center">
-            <Badge tone={breakdown.profitable ? 'profit' : 'loss'}>
-              {breakdown.profitable ? '✓ Profitable' : '✗ Loss-Making'}
+            <Badge tone={!hasPrice ? 'neutral' : breakdown.profitable ? 'profit' : 'loss'}>
+              {!hasPrice ? 'Enter a selling price' : breakdown.profitable ? '✓ Profitable' : '✗ Loss-Making'}
             </Badge>
           </div>
           <div className="mt-4 border-t border-border pt-4">

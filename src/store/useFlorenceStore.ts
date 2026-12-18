@@ -42,6 +42,8 @@ interface FlorenceStoreState {
   rules: FlorenceRules;
   product: ProductState;
   savedCalculations: SavedCalculation[];
+  sellingPrice: number; // shared by every calculator tab
+  setSellingPrice: (n: number) => void;
   updateRules: (patch: Partial<FlorenceRules>) => void;
   resetRules: () => void;
   updateProduct: (patch: Partial<ProductState>) => void;
@@ -57,6 +59,8 @@ export const useFlorenceStore = create<FlorenceStoreState>()(
       rules: DEFAULT_RULES,
       product: EMPTY_PRODUCT,
       savedCalculations: [],
+      sellingPrice: 0,
+      setSellingPrice: (n) => set({ sellingPrice: n }),
 
       updateRules: (patch) => set((state) => ({ rules: { ...state.rules, ...patch } })),
       resetRules: () => set({ rules: DEFAULT_RULES }),
