@@ -1,7 +1,9 @@
 'use client';
 
 import { ReactNode } from 'react';
+import { useState } from 'react';
 import clsx from 'clsx';
+import { useCountUp } from '@/lib/motion';
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
   return (
@@ -154,6 +156,11 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
   );
 }
 
+/** A formatted number that rolls to its new value. */
+export function AnimatedText({ text }: { text: string }) {
+  return <>{useCountUp(text)}</>;
+}
+
 export function StatCard({
   label,
   value,
@@ -182,7 +189,9 @@ export function StatCard({
   return (
     <div className="glass-inset px-4 py-3">
       <div className="text-xs font-medium uppercase tracking-wide text-muted">{label}</div>
-      <div className={clsx('mt-1 font-display font-bold tabular-nums', empty ? 'text-muted' : toneClasses[tone], sizeClasses[size])}>{empty ? '—' : value}</div>
+      <div className={clsx('mt-1 font-display font-bold tabular-nums transition-colors duration-300', empty ? 'text-muted' : toneClasses[tone], sizeClasses[size])}>
+        {empty ? '—' : <AnimatedText text={value} />}
+      </div>
     </div>
   );
 }
@@ -203,8 +212,22 @@ export function Badge({ children, tone = 'neutral' }: { children: ReactNode; ton
     loss: 'bg-loss-bg text-loss',
     accent: 'bg-accent-soft text-accent',
   };
+  // Pop once whenever the tone flips (profit ⇄ loss), so the change draws the eye
+  const [seen, setSeen] = useState(tone);
+  const [pops, setPops] = useState(0);
+  if (seen !== tone) {
+    setSeen(tone);
+    setPops(pops + 1);
+  }
   return (
-    <span className={clsx('inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium', toneClasses[tone])}>
+    <span
+      key={pops}
+      className={clsx(
+        'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors duration-300',
+        pops > 0 && 'badge-pop',
+        toneClasses[tone]
+      )}
+    >
       {children}
     </span>
   );

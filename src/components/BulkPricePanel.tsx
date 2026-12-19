@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { Check } from 'lucide-react';
 import { useFlorenceStore } from '@/store/useFlorenceStore';
 import { NOON_CATEGORIES } from '@/data/noon-fees';
 import { TRENDYOL_CATEGORIES } from '@/data/trendyol-fees';
@@ -254,14 +255,14 @@ export function BulkPricePanel() {
                 disabled={good.length === 0}
                 className="glass-pill px-3 py-1.5 text-xs font-medium text-foreground transition-transform active:scale-95 disabled:opacity-40"
               >
-                {copied === 'list' ? 'Copied ✓' : 'Copy price list'}
+                {copied === 'list' ? <span className="inline-flex items-center gap-1"><Check size={13} className="tick-pop text-profit" />Copied</span> : 'Copy price list'}
               </button>
               <button
                 onClick={() => copy('sheet')}
                 disabled={good.length === 0}
                 className="glass-pill px-3 py-1.5 text-xs font-medium text-foreground transition-transform active:scale-95 disabled:opacity-40"
               >
-                {copied === 'sheet' ? 'Copied ✓' : 'Copy for Excel'}
+                {copied === 'sheet' ? <span className="inline-flex items-center gap-1"><Check size={13} className="tick-pop text-profit" />Copied</span> : 'Copy for Excel'}
               </button>
             </div>
           </div>

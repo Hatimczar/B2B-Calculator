@@ -52,7 +52,7 @@ export function ExportActions({
         onClick={handleCopy}
         className="glass-pill flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-foreground transition-transform active:scale-95"
       >
-        {copied ? <Check size={14} className="text-profit" /> : <Copy size={14} />}
+        {copied ? <Check size={14} className="tick-pop text-profit" /> : <Copy size={14} />}
         {copied ? 'Copied' : 'Copy WhatsApp Text'}
       </button>
       <button
@@ -66,7 +66,7 @@ export function ExportActions({
         onClick={handleSave}
         className="flex items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-xs font-semibold text-on-accent transition duration-200 hover:bg-accent-hover active:scale-[0.97]"
       >
-        {saved ? <Check size={14} /> : <Save size={14} />}
+        {saved ? <Check size={14} className="tick-pop" /> : <Save size={14} />}
         {saved ? 'Saved' : 'Save Calculation'}
       </button>
     </div>

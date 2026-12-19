@@ -4,6 +4,7 @@ import { useState } from 'react';
 import clsx from 'clsx';
 import { useSummary } from '@/store/useSummary';
 import { formatAED, formatPercent } from '@/lib/calculations';
+import { AnimatedText } from './ui';
 
 /** Pinned result strip for phones/tablets, so profit stays visible while you scroll and type. */
 export function ResultsBar() {
@@ -26,22 +27,22 @@ export function ResultsBar() {
           <div className="truncate text-xs text-muted">{summary?.label ?? ''}</div>
           <div
             className={clsx(
-              'font-display text-lg font-bold tabular-nums leading-tight',
+              'font-display text-lg font-bold tabular-nums leading-tight transition-colors duration-300',
               summary?.profitable ? 'text-profit' : 'text-loss'
             )}
           >
-            {summary ? formatAED(summary.netProfit) : ''}
+            {summary ? <AnimatedText text={formatAED(summary.netProfit)} /> : ''}
           </div>
         </div>
         <div className="text-right">
           <div className="text-xs text-muted">Margin</div>
           <div className="font-display text-lg font-bold tabular-nums leading-tight text-foreground">
-            {summary ? formatPercent(summary.margin) : ''}
+            {summary ? <AnimatedText text={formatPercent(summary.margin)} /> : ''}
           </div>
         </div>
         <span
           className={clsx(
-            'shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold',
+            'shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors duration-300',
             summary?.profitable ? 'bg-profit-bg text-profit' : 'bg-loss-bg text-loss'
           )}
         >

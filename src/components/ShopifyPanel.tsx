@@ -1,16 +1,18 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import clsx from 'clsx';
 import { useFlorenceStore } from '@/store/useFlorenceStore';
 import { usePublishSummary } from '@/store/useSummary';
+import { useFlip } from '@/lib/motion';
 import { calcShopifyScenarios, normalizeCost, formatAED, formatPercent, GatewayBreakdown } from '@/lib/calculations';
 import { Card, SectionHeader, Field, NumberInput, StatCard, Row, Badge } from './ui';
 
-function ScenarioCard({ breakdown, best, hasPrice }: { breakdown: GatewayBreakdown; best: boolean; hasPrice: boolean }) {
+function ScenarioCard({ breakdown, best, hasPrice, setRef }: { breakdown: GatewayBreakdown; best: boolean; hasPrice: boolean; setRef: (el: HTMLElement | null) => void }) {
   const dash = (v: string) => (hasPrice ? v : '—');
   return (
-    <Card className={best ? 'ring-2 ring-accent' : ''}>
+    <div ref={setRef}>
+    <Card className={clsx('transition-shadow duration-300', best && 'ring-2 ring-accent')}>
       <div className="mb-3 flex items-center justify-between gap-2">
         <h4 className="text-sm font-semibold text-foreground">{breakdown.label}</h4>
         {best && <Badge tone="accent">Best</Badge>}
@@ -31,12 +33,20 @@ function ScenarioCard({ breakdown, best, hasPrice }: { breakdown: GatewayBreakdo
         </Badge>
       </div>
     </Card>
+    </div>
   );
 }
 
 /** Net profit per gateway as bars, best first. */
 function GatewayChart({ ranked }: { ranked: GatewayBreakdown[] }) {
   const maxAbs = Math.max(...ranked.map((s) => Math.abs(s.netProfit)), 0.01);
+  const flip = useFlip(ranked.map((s) => s.label).join('|'));
+  // Bars start empty and grow in on first show
+  const [grown, setGrown] = useState(false);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => requestAnimationFrame(() => setGrown(true)));
+    return () => cancelAnimationFrame(id);
+  }, []);
   return (
     <Card>
       <SectionHeader title="Best gateway for this price" subtitle="Net profit per payment scenario, highest first" />
@@ -44,7 +54,7 @@ function GatewayChart({ ranked }: { ranked: GatewayBreakdown[] }) {
         {ranked.map((s, i) => {
           const pct = Math.max((Math.abs(s.netProfit) / maxAbs) * 100, 2);
           return (
-            <li key={s.label}>
+            <li key={s.label} ref={flip(s.label)}>
               <div className="mb-1 flex items-baseline justify-between gap-3 text-xs">
                 <span className={clsx('truncate', i === 0 ? 'font-semibold text-foreground' : 'text-muted')}>
                   {i === 0 && '★ '}
@@ -62,7 +72,7 @@ function GatewayChart({ ranked }: { ranked: GatewayBreakdown[] }) {
                     'h-full rounded-full transition-[width] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]',
                     s.netProfit < 0 ? 'bg-loss' : i === 0 ? 'bg-accent' : 'bg-profit/70'
                   )}
-                  style={{ width: `${pct}%` }}
+                  style={{ width: grown ? `${pct}%` : '0%' }}
                 />
               </div>
             </li>
@@ -98,6 +108,7 @@ export function ShopifyPanel({ active }: { active: boolean }) {
   const list = hasPrice ? [...defaultOrder].sort((a, b) => b.netProfit - a.netProfit) : defaultOrder;
   const bestProfit = Math.max(...defaultOrder.map((s) => s.netProfit));
   const top = list[0];
+  const flip = useFlip(list.map((s) => s.label).join('|'));
 
   usePublishSummary(
     active,
@@ -130,7 +141,7 @@ export function ShopifyPanel({ active }: { active: boolean }) {
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {list.map((s) => (
-          <ScenarioCard key={s.label} breakdown={s} best={hasPrice && s.netProfit === bestProfit} hasPrice={hasPrice} />
+          <ScenarioCard key={s.label} setRef={flip(s.label)} breakdown={s} best={hasPrice && s.netProfit === bestProfit} hasPrice={hasPrice} />
         ))}
       </div>
 
