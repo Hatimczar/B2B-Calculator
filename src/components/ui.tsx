@@ -45,7 +45,7 @@ export function Field({
   );
 }
 
-const inputBase =
+export const inputBase =
   'glass-inset w-full px-3 py-2 text-sm text-foreground outline-none transition focus:ring-2 focus:ring-accent';
 
 export function TextInput(props: React.InputHTMLAttributes<HTMLInputElement>) {

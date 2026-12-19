@@ -1,13 +1,17 @@
 'use client';
 
+import { useState } from 'react';
 import clsx from 'clsx';
 import { useSummary } from '@/store/useSummary';
 import { formatAED, formatPercent } from '@/lib/calculations';
 
 /** Pinned result strip for phones/tablets, so profit stays visible while you scroll and type. */
 export function ResultsBar() {
-  const summary = useSummary((s) => s.summary);
-  const visible = summary !== null;
+  const live = useSummary((s) => s.summary);
+  const visible = live !== null;
+  // Keep the last values on screen while the bar slides away, so it never flashes empty text
+  const [summary, setSummary] = useState(live);
+  if (live && live !== summary) setSummary(live);
 
   return (
     <div

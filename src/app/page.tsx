@@ -10,6 +10,8 @@ import { TrendyolPanel } from '@/components/TrendyolPanel';
 import { DirectSalePanel } from '@/components/DirectSalePanel';
 import { ProfitCalculatorPanel } from '@/components/ProfitCalculatorPanel';
 import { ComparePanel } from '@/components/ComparePanel';
+import { TargetPricePanel } from '@/components/TargetPricePanel';
+import { BulkPricePanel } from '@/components/BulkPricePanel';
 import { SavedCalculationsPanel } from '@/components/SavedCalculationsPanel';
 import { RulesDrawer } from '@/components/RulesDrawer';
 import { ImportDrawer } from '@/components/ImportDrawer';
@@ -24,6 +26,8 @@ const TABS = [
   { id: 'direct', label: 'Direct Sale' },
   { id: 'profit', label: 'Profit Calculator' },
   { id: 'compare', label: 'Compare' },
+  { id: 'target', label: 'Target Price' },
+  { id: 'bulk', label: 'Bulk' },
   { id: 'saved', label: 'Saved' },
 ] as const;
 
@@ -139,6 +143,8 @@ export default function Home() {
         <div hidden={activeTab !== 'direct'} className="panel-enter"><DirectSalePanel active={activeTab === 'direct'} /></div>
         <div hidden={activeTab !== 'profit'} className="panel-enter"><ProfitCalculatorPanel /></div>
         <div hidden={activeTab !== 'compare'} className="panel-enter"><ComparePanel /></div>
+        <div hidden={activeTab !== 'target'} className="panel-enter"><TargetPricePanel onUsePrice={() => setActiveTab('noon')} /></div>
+        <div hidden={activeTab !== 'bulk'} className="panel-enter"><BulkPricePanel /></div>
         <div hidden={activeTab !== 'saved'} className="panel-enter"><SavedCalculationsPanel /></div>
       </main>
 
