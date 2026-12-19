@@ -38,16 +38,30 @@ export function ThemeToggle() {
     const y = rect.top + rect.height / 2;
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
 
+    // A soft glow rides the leading edge. It has its own view-transition-name, so it
+    // floats above both snapshots instead of being clipped away with the new theme.
+    const glow = document.createElement('div');
+    glow.className = 'wipe-glow';
+    glow.style.setProperty('--wipe-x', `${x}px`);
+    glow.style.setProperty('--wipe-y', `${y}px`);
+    glow.style.setProperty('--wipe-c', next === 'dark' ? 'rgba(10, 132, 255, 0.55)' : 'rgba(255, 255, 255, 0.9)');
+    document.body.appendChild(glow);
+
     const transition = document.startViewTransition(() => apply(next));
+    transition.finished.finally(() => glow.remove());
     try {
       await transition.ready;
     } catch {
+      glow.remove();
       return;
     }
+    const timing = { duration: 700, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' };
     document.documentElement.animate(
       { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-      { duration: 700, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' }
+      { ...timing, pseudoElement: '::view-transition-new(root)' }
     );
+    // Runs a little past the screen corner so the glow fully leaves the viewport
+    glow.animate({ '--wipe-r': ['0px', `${radius + 140}px`] }, timing);
   };
 
   return (

@@ -495,3 +495,38 @@ textarea:focus {
     transform: none;
   }
 }
+
+/* ───────────────────────────────────────────────────────────────
+   Theme wipe glow
+   ─────────────────────────────────────────────────────────────── */
+
+@property --wipe-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.wipe-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  view-transition-name: wipe-glow;
+  background: radial-gradient(
+    circle at var(--wipe-x, 50%) var(--wipe-y, 0),
+    transparent calc(var(--wipe-r) - 110px),
+    var(--wipe-c, rgba(10, 132, 255, 0.5)) calc(var(--wipe-r) - 6px),
+    transparent calc(var(--wipe-r) + 70px)
+  );
+}
+
+::view-transition-group(wipe-glow) {
+  animation: none;
+}
+::view-transition-old(wipe-glow) {
+  display: none;
+}
+::view-transition-new(wipe-glow) {
+  animation: none;
+  mix-blend-mode: normal;
+}
