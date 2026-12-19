@@ -16,6 +16,21 @@ const SAMPLE = `MW0Y3AB/A  AirPods Pro 3 — 812.52
 MXP63ZE/A  AirPods 4 — 392.99
 iPhone Air 256GB, 3511.79`;
 
+interface PartLookupResult {
+  found: boolean;
+  partNumber?: string;
+  description?: string;
+  cost?: number;
+}
+
+/** First token that looks like a part number (letters+digits, 4+ chars), e.g. MW0Y3AB/A or MH164. */
+function partNumberOf(line: string): string | null {
+  const token = line.split(/[\s,;|\t—–]+/).find((t) => /^[A-Za-z0-9][A-Za-z0-9/.-]{3,}$/.test(t) && /\d/.test(t) && /[A-Za-z]/.test(t));
+  return token ?? null;
+}
+
+const shorten = (t: string, n = 48) => (t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t);
+
 interface ParsedLine {
   raw: string;
   label: string;
@@ -29,7 +44,7 @@ function parseLines(text: string): ParsedLine[] {
     .map((l) => l.trim())
     .filter(Boolean)
     .map((raw) => {
-      const m = raw.match(/(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(?:AED|aed|Dhs?)?\s*$/);
+      const m = raw.match(/(?<![\w/.])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(?:AED|aed|Dhs?)?\s*$/);
       if (!m) return { raw, label: raw, cost: null };
       const cost = parseFloat(m[1].replace(/,/g, ''));
       const label = raw
@@ -53,6 +68,7 @@ export function BulkPricePanel() {
   const [noonCategoryId, setNoonCategoryId] = useState(NOON_OPTIONS[0]?.value ?? '');
   const [trendyolCategoryId, setTrendyolCategoryId] = useState(TRENDYOL_OPTIONS[0]?.value ?? '');
   const [copied, setCopied] = useState<'list' | 'sheet' | null>(null);
+  const [lookup, setLookup] = useState<{ busy: boolean; done: number; total: number; filled: number; missing: string[]; failed: boolean } | null>(null);
 
   const rows = useMemo(() => {
     const opts = { noonCategoryId, trendyolCategoryId, brand: product.brand };
@@ -66,6 +82,55 @@ export function BulkPricePanel() {
       return { ...line, price, profit: at.profit, margin: at.margin, exactCost: costExVat };
     });
   }, [text, platform, costType, mode, target, friendly, noonCategoryId, trendyolCategoryId, product.brand, rules]);
+
+  // Lines with no cost yet: these are what "Look up costs" can fill from the portal
+  const needLookup = useMemo(() => parseLines(text).filter((l) => l.cost === null && partNumberOf(l.raw)), [text]);
+
+  const runLookup = async () => {
+    const lines = text.split(/\r?\n/);
+    const targets = lines
+      .map((raw, idx) => ({ raw: raw.trim(), idx }))
+      .filter((l) => l.raw && parseLines(l.raw)[0].cost === null && partNumberOf(l.raw));
+    if (targets.length === 0) return;
+    setLookup({ busy: true, done: 0, total: targets.length, filled: 0, missing: [], failed: false });
+
+    const results = new Map<number, string | null>();
+    let done = 0;
+    let failed = false;
+    const queue = [...targets];
+    const worker = async () => {
+      for (let t = queue.shift(); t; t = queue.shift()) {
+        try {
+          const res = await fetch(`/api/part-lookup?partNumber=${encodeURIComponent(partNumberOf(t.raw) as string)}`);
+          const data = (await res.json()) as PartLookupResult;
+          if (res.ok && data.found && typeof data.cost === 'number') {
+            const desc = data.description ? ` ${shorten(data.description)}` : '';
+            results.set(t.idx, `${data.partNumber ?? partNumberOf(t.raw)}${desc} — ${data.cost.toFixed(2)}`);
+          } else {
+            results.set(t.idx, null);
+            if (!res.ok) failed = true;
+          }
+        } catch {
+          results.set(t.idx, null);
+          failed = true;
+        }
+        done += 1;
+        setLookup((l) => (l ? { ...l, done } : l));
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(4, targets.length) }, worker));
+
+    const missing: string[] = [];
+    const next = lines.map((line, idx) => {
+      if (!results.has(idx)) return line;
+      const filled = results.get(idx);
+      if (filled) return filled;
+      missing.push(partNumberOf(line) ?? line.trim());
+      return line;
+    });
+    setText(next.join('\n'));
+    setLookup({ busy: false, done, total: targets.length, filled: targets.length - missing.length, missing, failed });
+  };
 
   const good = rows.filter((r) => r.price !== null);
   const bad = rows.length - good.length;
@@ -99,16 +164,37 @@ export function BulkPricePanel() {
             onChange={(e) => setText(e.target.value)}
             rows={7}
             spellCheck={false}
-            placeholder={SAMPLE}
+            placeholder={SAMPLE + '\nMH164  ← part number only, then press Look up'}
             className={`${inputBase} resize-y font-mono`}
           />
         </Field>
-        <button
-          onClick={() => setText(SAMPLE)}
-          className="mt-2 text-xs text-accent hover:underline"
-        >
-          Fill with an example
-        </button>
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <button
+            onClick={runLookup}
+            disabled={needLookup.length === 0 || lookup?.busy}
+            className="rounded-full bg-accent px-4 py-1.5 text-xs font-semibold text-on-accent transition duration-200 hover:bg-accent-hover active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {lookup?.busy
+              ? `Looking up ${lookup.done}/${lookup.total}…`
+              : needLookup.length > 0
+                ? `Look up ${needLookup.length} cost${needLookup.length === 1 ? '' : 's'} from portal`
+                : 'Look up costs from portal'}
+          </button>
+          <button onClick={() => setText(SAMPLE)} className="text-xs text-accent hover:underline">
+            Fill with an example
+          </button>
+        </div>
+        <p className="mt-2 text-xs text-muted">
+          Paste part numbers on their own (e.g. <span className="font-mono">MW0Y3AB/A</span> or just{' '}
+          <span className="font-mono">MH164</span>) and the portal fills in the Apple cost and name. Lines that already end in a cost are left alone.
+        </p>
+        {lookup && !lookup.busy && (
+          <p className={`mt-2 text-xs ${lookup.missing.length || lookup.failed ? 'text-loss' : 'text-profit'}`} role="status">
+            {lookup.filled} of {lookup.total} filled from the portal
+            {lookup.missing.length > 0 && ` — not found: ${lookup.missing.join(', ')}. Add a cost at the end of those lines.`}
+            {lookup.failed && ' — some lookups failed, try again.'}
+          </p>
+        )}
 
         <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Field label="Channel">
