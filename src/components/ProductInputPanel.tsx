@@ -9,6 +9,7 @@ interface PartLookupResult {
   found: boolean;
   description?: string;
   cost?: number;
+  alp?: number;
   currency?: 'AED' | 'USD';
   source?: 'apple' | 'origin-acoustics' | 'it4profit';
   vendor?: string;
@@ -83,6 +84,9 @@ export function ProductInputPanel() {
               Cost auto-filled from {SOURCE_LABEL[lookupResult.source ?? ''] ?? 'Florence Stock Sheet'}
               {lookupResult.currency === 'USD' ? ' — this is a USD cost, convert to AED before relying on it' : ''}
             </span>
+          )}
+          {lookupState === 'found' && product.sku.trim() && typeof lookupResult?.alp === 'number' && (
+            <span className="mt-1 block text-sm font-semibold">ALP (incl. VAT): {formatAED(lookupResult.alp)}</span>
           )}
           {lookupState === 'not-found' && (
             <span className="mt-1 block text-xs text-muted/80">Not found in the Stock Sheet — enter cost manually</span>
